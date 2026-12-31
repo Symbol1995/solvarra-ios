@@ -92,7 +92,7 @@ public struct BattleView: View {
                             }
                         }
 
-                        Text(L10n.fmt("party_dps", Num.format(Engine.dps(st), sci: vm.settings.scientificNotation)))
+                        Text(L10n.tr("party_dps") + " " + Num.format(Engine.dps(st), sci: vm.settings.scientificNotation))
                             .font(SolFont.number(11, weight: .semibold))
                             .foregroundStyle(.white.opacity(0.88))
                             .shadow(color: .black.opacity(0.8), radius: 2)

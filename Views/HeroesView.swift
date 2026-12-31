@@ -13,7 +13,7 @@ public struct HeroesView: View {
                         Text(L10n.tr("nav_heroes"))
                             .font(SolFont.display(22))
                             .foregroundStyle(SolPalette.goldLight)
-                        Text(L10n.fmt("party_dps", Num.format(Engine.dps(st), sci: vm.settings.scientificNotation)))
+                        Text(L10n.tr("party_dps") + " " + Num.format(Engine.dps(st), sci: vm.settings.scientificNotation))
                             .font(SolFont.number(12, weight: .semibold))
                             .foregroundStyle(SolPalette.muted)
                     }

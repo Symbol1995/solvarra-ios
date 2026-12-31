@@ -522,7 +522,7 @@ public struct ItemDetailSheet: View {
                 if !isEq {
                     Button { vm.salvageItem(current.id) } label: {
                         HStack(spacing: 5) {
-                            Text(L10n.tr("salvage"))
+                            Text(L10n.tr("salvage").replacingOccurrences(of: "+%1$@", with: "").replacingOccurrences(of: "%1$@", with: "").trimmingCharacters(in: .whitespaces))
                             CurrencyIcon(kind: .essence, size: 14)
                             Text("+\(Engine.salvageValue(current))")
                         }
@@ -572,9 +572,7 @@ public struct SkillDetailSheet: View {
                 if unlocked && !maxed {
                     Button { vm.upgradeSkill(skillId) } label: {
                         HStack(spacing: 6) {
-                            Text(L10n.tr("skill_upgrade"))
-                            CurrencyIcon(kind: .gem, size: 15)
-                            Text("\(upCost)")
+                            Text(L10n.fmt("skill_upgrade", upCost))
                         }
                         .frame(maxWidth: .infinity)
                     }

@@ -36,7 +36,7 @@ public struct RekindleView: View {
                             Spacer(minLength: 0)
                         }
 
-                        Text(L10n.tr("rk_desc"))
+                        Text(L10n.fmt("rk_desc", "+10%"))
                             .font(SolFont.body(12.5))
                             .foregroundStyle(SolPalette.text.opacity(0.9))
                             .fixedSize(horizontal: false, vertical: true)

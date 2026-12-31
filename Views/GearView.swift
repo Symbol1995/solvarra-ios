@@ -43,7 +43,7 @@ public struct GearView: View {
                 // Bag Inventory
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
-                        Text("\(L10n.tr("bag")) (\(st.items.count)/\(Engine.maxItems))")
+                        Text(L10n.fmt("bag", st.items.count, Engine.maxItems))
                             .font(SolFont.heading(16))
                             .foregroundStyle(SolPalette.goldLight)
                         Spacer()
@@ -143,6 +143,7 @@ public struct GearView: View {
                                 .font(SolFont.number(11, weight: .bold))
                                 .foregroundStyle(rc)
                                 .lineLimit(1)
+                                .minimumScaleFactor(0.7)
                         } else {
                             Text(L10n.tr("empty_slot"))
                                 .font(SolFont.body(12))

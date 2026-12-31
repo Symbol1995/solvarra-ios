@@ -108,7 +108,7 @@ public struct MoreView: View {
                 HStack(spacing: 12) {
                     ChestArtView(kind: .wood, size: 42)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(L10n.tr("quest_bonus"))
+                        Text(L10n.fmt("quest_bonus", Num.int(Engine.questBonusGems)))
                             .font(SolFont.heading(14))
                             .foregroundStyle(SolPalette.goldLight)
                         Text("+\(Engine.questBonusGems) Gems + \(L10n.chestName(.wood))")
@@ -228,7 +228,7 @@ public struct MoreView: View {
                         Text(L10n.tr("shop_cap"))
                             .font(SolFont.heading(14))
                             .foregroundStyle(.white)
-                        Text(L10n.tr("shop_cap_desc"))
+                        Text(L10n.fmt("shop_cap_desc", Num.duration(Engine.offlineCapSeconds(st), units: L10n.durationUnits)))
                             .font(SolFont.body(11.5))
                             .foregroundStyle(SolPalette.muted)
                     }

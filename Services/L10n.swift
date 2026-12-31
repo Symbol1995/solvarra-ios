@@ -78,7 +78,7 @@ public enum L10n {
     public static func talentName(_ t: TalentId) -> String { tr("talent_\(t.rawValue)") }
     public static func talentDesc(_ t: TalentId) -> String { tr("talentd_\(t.rawValue)") }
     public static func slotName(_ s: GearSlot) -> String { tr("slot_\(s.rawValue)") }
-    public static func slotStat(_ s: GearSlot) -> String { tr("stat_\(s.rawValue)") }
+    public static func slotStat(_ s: GearSlot) -> String { tr("stat_\(s.rawValue)").replacingOccurrences(of: "%1$@", with: "").trimmingCharacters(in: .whitespaces) }
     public static func rarityName(_ r: Rarity) -> String { tr("rarity_\(r.key)") }
     public static func chestName(_ k: ChestKind) -> String { tr("chest_\(k.rawValue)") }
     public static func gearName(_ item: GearItem) -> String { tr("gear_\(item.slot.rawValue)_\(item.variant % 4)") }

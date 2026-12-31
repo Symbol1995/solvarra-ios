@@ -158,8 +158,14 @@ public final class GameViewModel: ObservableObject {
         lastTick = now
 
         var evs: [Ev] = []
-        state = Engine.tick(state, dt: dt, out: &evs)
-        handleEvents(evs)
+        if screenshotMode {
+            // Keep the staged showcase scene stable for store screenshots:
+            // no auto-battle kills, stage changes, level-ups or respawn gaps.
+            if state.monsterHp <= 0 { state = Engine.spawn(state) }
+        } else {
+            state = Engine.tick(state, dt: dt, out: &evs)
+            handleEvents(evs)
+        }
 
         // Prune expired floating text
         let cutoff = now.timeIntervalSince1970 - 0.85
@@ -225,6 +231,9 @@ public final class GameViewModel: ObservableObject {
     public func tapBattlefield() {
         var evs: [Ev] = []
         state = Engine.tap(state, out: &evs)
+        if screenshotMode && state.monsterHp <= 0 {
+            state.monsterHp = state.monsterMaxHp * 0.62
+        }
         let crit = evs.contains { if case .hit(_, true) = $0 { return true }; return false }
         Haptics.tap(crit: crit)
         handleEvents(evs)
@@ -560,6 +569,7 @@ public final class GameViewModel: ObservableObject {
     }
 
     public func showToast(_ msg: String) {
+        guard !screenshotMode else { return }
         toastMessage = msg
         toastTask?.cancel()
         toastTask = Task { [weak self] in
@@ -570,6 +580,7 @@ public final class GameViewModel: ObservableObject {
     }
 
     public func showBanner(_ msg: String) {
+        guard !screenshotMode else { return }
         bannerNotice = msg
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) { [weak self] in
             if self?.bannerNotice == msg { self?.bannerNotice = nil }
