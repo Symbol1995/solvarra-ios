@@ -3,15 +3,39 @@ import GoogleMobileAds
 import SwiftUI
 import UserMessagingPlatform
 
-/// Centralized AdMob configuration. Currently wired to Google's official iOS TEST ad unit IDs;
-/// swap in production unit IDs from pub-7744346422044001 before App Store release.
+/// Centralized AdMob configuration. Release builds use production ad unit IDs.
+/// Debug builds, automated tests and screenshot runs use Google's official iOS test ad unit IDs.
 public enum AdConfig {
     public static let publisherID = "pub-7744346422044001"
-    public static let isTestMode = true
+    public static let isTestMode: Bool = {
+        #if DEBUG
+        return true
+        #else
+        let process = ProcessInfo.processInfo
+        let args = process.arguments
+        if args.contains(where: { argument in
+            argument == "--screenshot-mode" || argument.hasPrefix("--screenshot-")
+                || argument == "--ui-testing" || argument == "-UITesting" || argument == "-UITests"
+        }) {
+            return true
+        }
+        let env = process.environment
+        return env["XCTestConfigurationFilePath"] != nil
+            || env["XCTestBundlePath"] != nil
+            || env["XCTestSessionIdentifier"] != nil
+            || NSClassFromString("XCTestCase") != nil
+        #endif
+    }()
 
-    public static let bannerUnitID = "ca-app-pub-3940256099942544/2435281174"
-    public static let interstitialUnitID = "ca-app-pub-3940256099942544/4411468910"
-    public static let rewardedUnitID = "ca-app-pub-3940256099942544/1712485313"
+    public static var bannerUnitID: String {
+        isTestMode ? "ca-app-pub-3940256099942544/2435281174" : "ca-app-pub-7744346422044001/5638434788"
+    }
+    public static var interstitialUnitID: String {
+        isTestMode ? "ca-app-pub-3940256099942544/4411468910" : "ca-app-pub-7744346422044001/5989788579"
+    }
+    public static var rewardedUnitID: String {
+        isTestMode ? "ca-app-pub-3940256099942544/1712485313" : "ca-app-pub-7744346422044001/6079977438"
+    }
 
     /// Always requests non-personalized ads (npa=1) so Solvarra does not track users across apps/websites
     /// and does not require an App Tracking Transparency (ATT) prompt.

@@ -76,6 +76,12 @@ final class SolvarraCoreTests: XCTestCase {
     }
 
     func testAdGateAndPacing() {
+        #if DEBUG
+        XCTAssertTrue(AdConfig.isTestMode)
+        XCTAssertEqual(AdConfig.bannerUnitID, "ca-app-pub-3940256099942544/2435281174")
+        XCTAssertEqual(AdConfig.interstitialUnitID, "ca-app-pub-3940256099942544/4411468910")
+        XCTAssertEqual(AdConfig.rewardedUnitID, "ca-app-pub-3940256099942544/1712485313")
+        #endif
         XCTAssertFalse(AdGate.showAds(isPro: true, forceHidden: false, mayRequestAds: true, sdkReady: true))
         XCTAssertTrue(AdGate.showAds(isPro: false, forceHidden: false, mayRequestAds: true, sdkReady: true))
         XCTAssertTrue(AdGate.rewardedAllowed(forceHidden: false, mayRequestAds: true, sdkReady: true))

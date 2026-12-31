@@ -110,7 +110,8 @@ jobs:
           print("bundle", info["CFBundleIdentifier"], "version", info["CFBundleShortVersionString"], "build", info["CFBundleVersion"])
           assert info["CFBundleIdentifier"] == "app.solvarra.idle"
           assert info.get("ITSAppUsesNonExemptEncryption") is False
-          assert info.get("GADApplicationIdentifier")
+          assert info.get("GADApplicationIdentifier") == "ca-app-pub-7744346422044001~8615951916"
+          assert any(item.get("SKAdNetworkIdentifier") == "cstr6suwn9.skadnetwork" for item in info.get("SKAdNetworkItems", []))
           for lang in ("en", "de", "ar"):
               assert os.path.isdir(os.path.join(app, lang + ".lproj")), "missing " + lang + ".lproj"
           print("Built app checks OK")
