@@ -1,0 +1,9 @@
+Solvarra.xcodeproj/
+DerivedData/
+DerivedDataRelease/
+Screenshots.xcresult/
+raw_attachments/
+screenshots/
+build/
+.DS_Store
+devices.json

@@ -1,0 +1,94 @@
+name: Solvarra
+options:
+  bundleIdPrefix: app.solvarra
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+  knownRegions:
+    - en
+    - de
+    - ar
+    - Base
+  createIntermediateGroups: true
+packages:
+  GoogleMobileAds:
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads.git
+    from: "12.0.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Solvarra:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Core
+      - path: Services
+      - path: Views
+      - path: Resources
+        excludes:
+          - Info.plist
+          - Solvarra.storekit
+        buildPhase: resources
+      - path: Resources/Solvarra.storekit
+        buildPhase: none
+    dependencies:
+      - package: GoogleMobileAds
+        product: GoogleMobileAds
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.solvarra.idle
+        INFOPLIST_FILE: Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        TARGETED_DEVICE_FAMILY: "1"
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-ObjC"
+  SolvarraTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: Solvarra
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.solvarra.idle.tests
+        GENERATE_INFOPLIST_FILE: YES
+  SolvarraUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Solvarra
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.solvarra.idle.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Solvarra
+schemes:
+  Solvarra:
+    build:
+      targets:
+        Solvarra: all
+    run:
+      config: Debug
+      storeKitConfiguration: Resources/Solvarra.storekit
+    test:
+      config: Debug
+      storeKitConfiguration: Resources/Solvarra.storekit
+      targets:
+        - SolvarraTests
+        - SolvarraUITests
+    archive:
+      config: Release

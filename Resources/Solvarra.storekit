@@ -1,0 +1,37 @@
+{
+  "identifier": "E8A1D4B2-4F52-4E21-9A7C-2B1C5D3E8F01",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6852590001",
+      "localizations": [
+        {
+          "description": "Removes all banner and interstitial ads forever.",
+          "displayName": "Remove Ads",
+          "locale": "en_US"
+        },
+        {
+          "description": "Entfernt alle Banner und Interstitials dauerhaft.",
+          "displayName": "Werbung entfernen",
+          "locale": "de_DE"
+        }
+      ],
+      "productID": "solvarra_remove_ads_pro",
+      "referenceName": "Remove Ads Pro",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "DEU",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
