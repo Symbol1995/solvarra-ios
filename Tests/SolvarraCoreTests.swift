@@ -95,4 +95,29 @@ final class SolvarraCoreTests: XCTestCase {
         XCTAssertGreaterThan(r.gold, 0)
         XCTAssertGreaterThan(r.kills, 0)
     }
+
+    func testLocalizedFormattingPreservesPercentSigns() {
+        let previous = L10n.overrideCode
+        defer { L10n.overrideCode = previous }
+        for lang in ["en", "de", "ar"] {
+            L10n.overrideCode = lang
+            let text = L10n.fmt("ios_rekindle_confirm_body", "3", "30")
+            XCTAssertTrue(text.contains("+30%"), text)
+            XCTAssertFalse(text.contains("%%"), text)
+            XCTAssertFalse(text.contains("$@"), text)
+
+            guard let path = Bundle.main.path(forResource: lang, ofType: "lproj"),
+                  let url = Bundle(path: path)?.url(forResource: "Localizable", withExtension: "strings"),
+                  let dict = NSDictionary(contentsOf: url) as? [String: String] else {
+                XCTFail("Missing localization: \(lang)")
+                continue
+            }
+            for key in dict.keys {
+                let rendered = L10n.fmt(key, "11", "22", "33", "44")
+                XCTAssertFalse(rendered.isEmpty && !(dict[key] ?? "").isEmpty, key)
+            }
+        }
+        XCTAssertEqual(L10n.render("+%1$@ Sunshards (+%2$@% damage)", values: ["3", "30"]), "+3 Sunshards (+30% damage)")
+        XCTAssertEqual(L10n.render("%2$@ / %1$@: 5%%", values: ["%2$@", "B"]), "B / %2$@: 5%")
+    }
 }

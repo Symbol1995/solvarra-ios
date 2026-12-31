@@ -158,8 +158,8 @@ public struct HeroesView: View {
                                 .foregroundStyle(SolPalette.muted)
                         }
                         Text(L10n.fmt("milestone", nextM))
-                            .font(SolFont.body(10, weight: .semibold))
-                            .foregroundStyle(SolPalette.violet)
+                            .font(SolFont.body(11, weight: .semibold))
+                            .foregroundStyle(Color(hex: 0xD0C0FF))
                     }
                 }
 

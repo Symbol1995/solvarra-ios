@@ -189,10 +189,10 @@ public struct RootView: View {
                             }
                         }
                         Text(L10n.tr(tab.titleKey))
-                            .font(SolFont.body(10, weight: selected ? .bold : .semibold))
+                            .font(SolFont.body(11, weight: selected ? .bold : .semibold))
                             .foregroundStyle(selected ? SolPalette.goldLight : SolPalette.muted)
                             .lineLimit(1)
-                            .minimumScaleFactor(0.75)
+                            .minimumScaleFactor(0.85)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)

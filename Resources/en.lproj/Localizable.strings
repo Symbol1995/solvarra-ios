@@ -66,7 +66,7 @@
 "class_ysolde" = "Beastcaller";
 "class_azhar" = "Starblade";
 "class_noor" = "Dawnseer";
-"perk_BOSS_TIME" = "%1$@ boss timer";
+"perk_BOSS_TIME" = "%1$@ sec boss timer";
 "perk_CRIT_CHANCE" = "%1$@ tap crit chance";
 "perk_SKILL_POWER" = "%1$@ Sunburst damage";
 "perk_PARTY_DPS" = "%1$@ damage for the whole party";
@@ -224,7 +224,7 @@
 "quest_CHEST" = "Open %1$@ chest";
 "quest_STAGES" = "Clear %1$@ stages";
 "quest_reward" = "+%1$@ gems + gold";
-"quest_bonus" = "Finish all three: +%1$@ gems and a wooden chest";
+"quest_bonus" = "Bonus for all three quests";
 "quests_new_in" = "New quests in %1$@";
 "claim" = "Claim";
 "done" = "Done";
@@ -349,7 +349,7 @@
 "ios_offline_double" = "Watch Ad for ×2";
 "ios_rekindle_locked" = "Reach Stage 60 to unlock Rekindle";
 "ios_rekindle_confirm_title" = "Rekindle the Sunstone?";
-"ios_rekindle_confirm_body" = "Reset stage, gold and heroes to gain +%1$@ Sunshards (+%2$@% permanent damage).";
+"ios_rekindle_confirm_body" = "Reset stage, gold and heroes to gain +%1$@ Sunshards (+%2$@%% permanent damage).";
 "ios_confirm" = "Confirm";
 "ios_cancel" = "Cancel";
 "ios_close" = "Close";

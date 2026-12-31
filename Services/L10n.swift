@@ -52,24 +52,51 @@ public enum L10n {
     }
 
     public static func fmt(_ key: String, _ args: CVarArg...) -> String {
-        let template = tr(key)
-        // Every placeholder in the localized strings is %@ (an object). Passing a raw
-        // Int/Double for %@ makes Foundation dereference it as a pointer and crash
-        // (SIGSEGV), so box numbers as strings before formatting.
-        let boxed: [CVarArg] = args.map { arg in
-            switch arg {
-            case let s as String: return s as NSString
-            case let s as NSString: return s
-            case let i as Int: return String(i) as NSString
-            case let i as Int64: return String(i) as NSString
-            case let i as Int32: return String(i) as NSString
-            case let i as UInt: return String(i) as NSString
-            case let d as Double: return String(d) as NSString
-            case let f as Float: return String(f) as NSString
-            default: return String(describing: arg) as NSString
+        render(tr(key), values: args.map { String(describing: $0) })
+    }
+
+    // Substitute text directly in one pass. Never pass translated text to printf:
+    // a literal percent sign after a placeholder used to be parsed as another
+    // format specifier and caused L10n.fmt to crash in RootView's Rekindle alert.
+    static func render(_ template: String, values: [String]) -> String {
+        let chars = Array(template)
+        var result = ""
+        var i = 0
+        var sequential = 0
+        while i < chars.count {
+            guard chars[i] == "%" else {
+                result.append(chars[i])
+                i += 1
+                continue
             }
+            if i + 1 < chars.count && chars[i + 1] == "%" {
+                result.append("%")
+                i += 2
+                continue
+            }
+            if i + 1 < chars.count && chars[i + 1] == "@" {
+                if sequential < values.count { result += values[sequential] }
+                sequential += 1
+                i += 2
+                continue
+            }
+            var j = i + 1
+            var digits = ""
+            while j < chars.count, let ascii = chars[j].asciiValue, ascii >= 48, ascii <= 57 {
+                digits.append(chars[j])
+                j += 1
+            }
+            if !digits.isEmpty && j + 1 < chars.count && chars[j] == "$" && chars[j + 1] == "@" {
+                if let n = Int(digits), n >= 1, n <= values.count {
+                    result += values[n - 1]
+                }
+                i = j + 2
+                continue
+            }
+            result.append("%")
+            i += 1
         }
-        return String(format: template, locale: Locale(identifier: "en_US_POSIX"), arguments: boxed)
+        return result
     }
 
     public static func heroName(_ id: String) -> String { tr("hero_\(id)") }

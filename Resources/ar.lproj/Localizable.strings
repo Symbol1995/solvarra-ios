@@ -66,7 +66,7 @@
 "class_ysolde" = "منادية الوحوش";
 "class_azhar" = "نصل النجوم";
 "class_noor" = "عرّافة الفجر";
-"perk_BOSS_TIME" = "%1$@ لمؤقت الزعيم";
+"perk_BOSS_TIME" = "%1$@ ثوانٍ لمؤقت الزعيم";
 "perk_CRIT_CHANCE" = "%1$@ فرصة ضربة حرجة";
 "perk_SKILL_POWER" = "%1$@ ضرر الانفجار الشمسي";
 "perk_PARTY_DPS" = "%1$@ ضرر للفريق كله";
@@ -224,7 +224,7 @@
 "quest_CHEST" = "افتح %1$@ صندوق";
 "quest_STAGES" = "أنهِ %1$@ مرحلة";
 "quest_reward" = "+%1$@ جوهرة + ذهب";
-"quest_bonus" = "أنهِ الثلاث: +%1$@ جوهرة وصندوق خشبي";
+"quest_bonus" = "مكافأة إكمال المهام الثلاث";
 "quests_new_in" = "مهام جديدة بعد %1$@";
 "claim" = "استلم";
 "done" = "تم";
@@ -349,7 +349,7 @@
 "ios_offline_double" = "شاهد إعلاناً لـ ×2";
 "ios_rekindle_locked" = "اصل إلى المرحلة 60 لفتح إعادة الإشعال";
 "ios_rekindle_confirm_title" = "إعادة إشعال حجر الشمس؟";
-"ios_rekindle_confirm_body" = "سيتم تصفير المرحلة والذهب والأبطال مقابل +%1$@ شظية شمس (+%2$@% ضرر دائم).";
+"ios_rekindle_confirm_body" = "سيتم تصفير المرحلة والذهب والأبطال مقابل +%1$@ شظية شمس (+%2$@%% ضرر دائم).";
 "ios_confirm" = "تأكيد";
 "ios_cancel" = "إلغاء";
 "ios_close" = "إغلاق";

@@ -174,12 +174,12 @@ public struct BattleView: View {
                             Spacer()
                             Text(Num.format(st.monsterMaxHp, sci: vm.settings.scientificNotation))
                                 .font(SolFont.number(10, weight: .medium))
-                                .foregroundStyle(.white.opacity(0.65))
+                                .foregroundStyle(.white.opacity(0.88))
                         }
                     }
                     .padding(10)
                     .frame(width: 158)
-                    .background(Color.black.opacity(0.45), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .background(Color.black.opacity(0.62), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .strokeBorder(st.bossActive ? SolPalette.ember.opacity(0.75) : Color.white.opacity(0.16), lineWidth: 1)
@@ -269,7 +269,7 @@ public struct BattleView: View {
                     } else {
                         Text(L10n.tr("ios_tap_to_strike"))
                             .font(SolFont.body(11, weight: .semibold))
-                            .foregroundStyle(.white.opacity(0.75))
+                            .foregroundStyle(.white.opacity(0.9))
                             .padding(.horizontal, 10)
                             .padding(.vertical, 4)
                             .background(Color.black.opacity(0.35), in: Capsule())

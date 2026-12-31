@@ -7,3 +7,5 @@ screenshots/
 build/
 .DS_Store
 devices.json
+__pycache__/
+*.pyc

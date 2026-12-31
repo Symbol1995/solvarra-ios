@@ -21,7 +21,7 @@ public enum SolPalette {
     public static let essence = Color(hex: 0xC77DFF)
 
     public static let text = Color(hex: 0xF7F2FF)
-    public static let muted = Color(hex: 0xABA0CC)
+    public static let muted = Color(hex: 0xCFC6E8)
     public static let good = Color(hex: 0x5BD47A)
     public static let bad = Color(hex: 0xFF5470)
 
@@ -64,19 +64,24 @@ public extension Color {
 }
 
 public enum SolFont {
-    public static func display(_ size: CGFloat) -> Font {
+    private static let minimumSize: CGFloat = 11
+    public static func display(_ requestedSize: CGFloat) -> Font {
+        let size = max(requestedSize, minimumSize)
         L10n.isRTL ? .system(size: size, weight: .bold, design: .serif) : .custom("Cinzel", size: size).weight(.bold)
     }
 
-    public static func heading(_ size: CGFloat) -> Font {
+    public static func heading(_ requestedSize: CGFloat) -> Font {
+        let size = max(requestedSize, minimumSize)
         L10n.isRTL ? .system(size: size, weight: .semibold, design: .serif) : .custom("Cinzel", size: size).weight(.semibold)
     }
 
-    public static func body(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
+    public static func body(_ requestedSize: CGFloat, weight: Font.Weight = .regular) -> Font {
+        let size = max(requestedSize, minimumSize)
         .system(size: size, weight: weight, design: .rounded)
     }
 
-    public static func number(_ size: CGFloat, weight: Font.Weight = .bold) -> Font {
+    public static func number(_ requestedSize: CGFloat, weight: Font.Weight = .bold) -> Font {
+        let size = max(requestedSize, minimumSize)
         .system(size: size, weight: weight, design: .rounded).monospacedDigit()
     }
 }

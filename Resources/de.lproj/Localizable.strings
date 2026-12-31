@@ -10,7 +10,7 @@
 "shards" = "Sonnensplitter";
 "essence" = "Essenz";
 "per_sec" = "%1$@/s";
-"level_short" = "St. %1$@";
+"level_short" = "Lv %1$@";
 "commander" = "Kommandant";
 "stage_n" = "Etappe %1$@";
 "cycle_n" = "Zyklus %1$@";
@@ -25,7 +25,7 @@
 "unit_m" = "m";
 "unit_s" = "s";
 "skills" = "Fähigkeiten";
-"skill_unlock_at" = "St. %1$@";
+"skill_unlock_at" = "Lv %1$@";
 "free_chest" = "Gratis-Truhe";
 "quick_chest" = "Truhe";
 "ready" = "Bereit!";
@@ -41,8 +41,8 @@
 "recruit" = "Anwerben";
 "dps_value" = "%1$@ DPS";
 "hero_locked" = "Schließt sich ab Etappe %1$@ an";
-"perk_locked" = "Talent ab St. 10";
-"milestone" = "×2 Schaden ab St. %1$@";
+"perk_locked" = "Talent ab Lv 10";
+"milestone" = "×2 Schaden ab Lv %1$@";
 "tap_upgrade" = "Schlag des Kommandanten";
 "tap_upgrade_desc" = "Tipp-Schaden %1$@ · Krit-Chance %2$@";
 "cmd_bonus" = "Kommandanten-Bonus: %1$@ Schaden, %2$@ Gold";
@@ -66,7 +66,7 @@
 "class_ysolde" = "Tierruferin";
 "class_azhar" = "Sternklinge";
 "class_noor" = "Morgenseherin";
-"perk_BOSS_TIME" = "%1$@ Boss-Zeit";
+"perk_BOSS_TIME" = "%1$@ Sek. Boss-Zeit";
 "perk_CRIT_CHANCE" = "%1$@ Krit-Chance beim Tippen";
 "perk_SKILL_POWER" = "%1$@ Sonnenstoß-Schaden";
 "perk_PARTY_DPS" = "%1$@ Schaden für die ganze Gruppe";
@@ -173,7 +173,7 @@
 "salvage" = "Zerlegen +%1$@";
 "salvage_low" = "Gewöhnliche & ungewöhnliche zerlegen";
 "upgrade_cost" = "Verbessern (%1$@ Essenz)";
-"item_level" = "St. %1$@/%2$@";
+"item_level" = "Lv %1$@/%2$@";
 "no_items" = "Besiege Bosse und öffne Truhen, um Ausrüstung zu finden.";
 "chests" = "Truhen";
 "chest_WOOD" = "Holztruhe";
@@ -224,7 +224,7 @@
 "quest_CHEST" = "Öffne %1$@ Truhe";
 "quest_STAGES" = "Schaffe %1$@ Etappen";
 "quest_reward" = "+%1$@ Edelsteine + Gold";
-"quest_bonus" = "Alle drei geschafft: +%1$@ Edelsteine und eine Holztruhe";
+"quest_bonus" = "Bonus für alle drei Quests";
 "quests_new_in" = "Neue Aufgaben in %1$@";
 "claim" = "Abholen";
 "done" = "Erledigt";
@@ -349,7 +349,7 @@
 "ios_offline_double" = "Video für ×2";
 "ios_rekindle_locked" = "Erreiche Stufe 60 für Entfachen";
 "ios_rekindle_confirm_title" = "Sonnenstein entfachen?";
-"ios_rekindle_confirm_body" = "Stufe, Gold und Helden werden zurückgesetzt für +%1$@ Sonnensplitter (+%2$@% dauerhafter Schaden).";
+"ios_rekindle_confirm_body" = "Stufe, Gold und Helden werden zurückgesetzt für +%1$@ Sonnensplitter (+%2$@%% dauerhafter Schaden).";
 "ios_confirm" = "Bestätigen";
 "ios_cancel" = "Abbrechen";
 "ios_close" = "Schließen";

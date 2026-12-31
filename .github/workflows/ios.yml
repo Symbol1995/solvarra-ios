@@ -87,8 +87,6 @@ jobs:
             -destination "id=${{ steps.simulator.outputs.id }}" \
             -derivedDataPath DerivedData \
             -resultBundlePath Screenshots.xcresult \
-            -retry-tests-on-failure \
-            -test-iterations 2 \
             CODE_SIGNING_ALLOWED=NO
 
       - name: Unsigned Release build (generic iOS)
@@ -139,6 +137,36 @@ jobs:
           path: screenshots
           retention-days: 30
           if-no-files-found: warn
+
+      - name: Print simulator crash reports
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import glob, json, os
+          paths = []
+          for pattern in ("~/Library/Logs/DiagnosticReports/**/Solvarra*", "/Library/Logs/DiagnosticReports/**/Solvarra*"):
+              paths += glob.glob(os.path.expanduser(pattern), recursive=True)
+          print("Solvarra crash reports:", len(paths))
+          for path in sorted(paths):
+              print("====", path)
+              try:
+                  lines = open(path, errors="replace").read().splitlines()
+                  if len(lines) > 1:
+                      report = json.loads("\n".join(lines[1:]))
+                      print(json.dumps({k: report.get(k) for k in ("exception", "termination", "asi", "lastExceptionBacktrace", "faultingThread")}, indent=2))
+                      idx = report.get("faultingThread", 0)
+                      threads = report.get("threads", [])
+                      if idx < len(threads):
+                          for frame in threads[idx].get("frames", [])[:40]:
+                              images = report.get("usedImages", [])
+                              im = frame.get("imageIndex", -1)
+                              name = images[im].get("name", "") if 0 <= im < len(images) else ""
+                              print(name, frame.get("symbol", ""), frame.get("imageOffset", ""))
+                  else:
+                      print("\n".join(lines))
+              except Exception as e:
+                  print("Could not parse report:", e)
+          EOF
 
       - name: Upload test results
         if: always()
