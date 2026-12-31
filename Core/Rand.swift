@@ -18,7 +18,7 @@ public struct Rand {
 
     /// [0, 1)
     public mutating func d() -> Double {
-        Double(nextUInt64() >> 11) * (1.0 / Double(1 as UInt64 << 53))
+        Double(nextUInt64() >> 11) * (1.0 / Double(UInt64(1) << 53))
     }
 
     public mutating func i(_ n: Int) -> Int {
