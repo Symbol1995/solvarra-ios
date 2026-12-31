@@ -76,7 +76,49 @@ public enum L10n {
     public static func skillDesc(_ id: SkillId) -> String { tr("skilld_\(id.rawValue)") }
     public static func branchName(_ b: Branch) -> String { tr("branch_\(b.rawValue)") }
     public static func talentName(_ t: TalentId) -> String { tr("talent_\(t.rawValue)") }
-    public static func talentDesc(_ t: TalentId) -> String { tr("talentd_\(t.rawValue)") }
+    public static func talentDesc(_ t: TalentId) -> String {
+        let step: String
+        switch t {
+        case .resolve: step = "+25%"
+        case .ironFist: step = "+0.5%"
+        case .keenEye: step = "+1%"
+        case .giantsbane: step = "+15%"
+        case .dawnbreaker: step = "1.5"
+        case .gilded: step = "+20%"
+        case .lucky: step = "+2%"
+        case .chestKeeper: step = "10%"
+        case .harvest: step = "+10%"
+        case .midasTouch: step = "1.5"
+        case .longRest: step = "+1" + durationUnits.h
+        case .dreamwork: step = "+5%"
+        case .quicken: step = "\u{2212}4%"
+        case .headStart: step = "5"
+        case .patience: step = "+2" + durationUnits.s
+        }
+        return fmt("talentd_\(t.rawValue)", step)
+    }
+
+    /// Skill description with the current level's values filled in (matches Android SkillDialog).
+    public static func skillDesc(_ id: SkillId, level: Int, state: GameState) -> String {
+        let l = max(1, level)
+        let dur = Num.duration(id.duration, units: durationUnits)
+        func mult(_ x: Double) -> String {
+            var s = String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), x)
+            while s.hasSuffix("0") { s.removeLast() }
+            if s.hasSuffix(".") { s.removeLast() }
+            return s
+        }
+        switch id {
+        case .sunburst:
+            return fmt("skilld_\(id.rawValue)", mult(Double(20 + 5 * l) * (1.0 + Engine.perk(state, .skillPower))))
+        case .warcry, .goldrush:
+            return fmt("skilld_\(id.rawValue)", mult(2 + 0.25 * Double(l - 1)), dur)
+        case .bladestorm:
+            return fmt("skilld_\(id.rawValue)", Num.int(Int64(8 + l)), dur)
+        case .starfall:
+            return fmt("skilld_\(id.rawValue)", "+40%", "+" + mult(1.0 + 0.1 * Double(l - 1)) + "\u{00D7}", dur)
+        }
+    }
     public static func slotName(_ s: GearSlot) -> String { tr("slot_\(s.rawValue)") }
     public static func slotStat(_ s: GearSlot) -> String { tr("stat_\(s.rawValue)").replacingOccurrences(of: "%1$@", with: "").trimmingCharacters(in: .whitespaces) }
     public static func rarityName(_ r: Rarity) -> String { tr("rarity_\(r.key)") }

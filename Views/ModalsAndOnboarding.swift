@@ -565,7 +565,7 @@ public struct SkillDetailSheet: View {
                 Text("Lv \(sk.level) / \(SkillId.maxLevel)")
                     .font(SolFont.number(13, weight: .bold))
                     .foregroundStyle(SolPalette.teal)
-                Text(L10n.skillDesc(skillId))
+                Text(L10n.skillDesc(skillId, level: sk.level, state: vm.state))
                     .font(SolFont.body(14))
                     .foregroundStyle(SolPalette.text)
                     .multilineTextAlignment(.center)
