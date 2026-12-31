@@ -67,22 +67,22 @@ public enum SolFont {
     private static let minimumSize: CGFloat = 11
     public static func display(_ requestedSize: CGFloat) -> Font {
         let size = max(requestedSize, minimumSize)
-        L10n.isRTL ? .system(size: size, weight: .bold, design: .serif) : .custom("Cinzel", size: size).weight(.bold)
+        return L10n.isRTL ? .system(size: size, weight: .bold, design: .serif) : .custom("Cinzel", size: size).weight(.bold)
     }
 
     public static func heading(_ requestedSize: CGFloat) -> Font {
         let size = max(requestedSize, minimumSize)
-        L10n.isRTL ? .system(size: size, weight: .semibold, design: .serif) : .custom("Cinzel", size: size).weight(.semibold)
+        return L10n.isRTL ? .system(size: size, weight: .semibold, design: .serif) : .custom("Cinzel", size: size).weight(.semibold)
     }
 
     public static func body(_ requestedSize: CGFloat, weight: Font.Weight = .regular) -> Font {
         let size = max(requestedSize, minimumSize)
-        .system(size: size, weight: weight, design: .rounded)
+        return .system(size: size, weight: weight, design: .rounded)
     }
 
     public static func number(_ requestedSize: CGFloat, weight: Font.Weight = .bold) -> Font {
         let size = max(requestedSize, minimumSize)
-        .system(size: size, weight: weight, design: .rounded).monospacedDigit()
+        return .system(size: size, weight: weight, design: .rounded).monospacedDigit()
     }
 }
 
