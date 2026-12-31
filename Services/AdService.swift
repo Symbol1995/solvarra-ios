@@ -179,8 +179,7 @@ public struct AdBannerContainer: UIViewRepresentable {
     }
 
     public func makeUIView(context: Context) -> BannerView {
-        let size = largeAnchoredAdaptiveBanner(width: width)
-        let banner = BannerView(adSize: size)
+        let banner = BannerView(adSize: AdSizeBanner)
         banner.adUnitID = AdConfig.bannerUnitID
         banner.load(AdConfig.makeRequest())
         return banner
