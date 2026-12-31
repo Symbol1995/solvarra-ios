@@ -593,9 +593,9 @@ public final class GameViewModel: ObservableObject {
     /// Rich mid-game showcase state for genuine simulator screenshots (Stage 57 Brass Dunes).
     public static func makeScreenshotState() -> GameState {
         var st = Engine.newGame(seed: 0x5017A2A)
-        st.stage = 57
-        st.maxStage = 57
-        st.maxStageEver = 57
+        st.stage = 77
+        st.maxStage = 77
+        st.maxStageEver = 77
         st.kills = 7
         st.gold = 1.18e9
         st.gems = 236

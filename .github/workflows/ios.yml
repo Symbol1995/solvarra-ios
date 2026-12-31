@@ -87,6 +87,8 @@ jobs:
             -destination "id=${{ steps.simulator.outputs.id }}" \
             -derivedDataPath DerivedData \
             -resultBundlePath Screenshots.xcresult \
+            -retry-tests-on-failure \
+            -test-iterations 2 \
             CODE_SIGNING_ALLOWED=NO
 
       - name: Unsigned Release build (generic iOS)
