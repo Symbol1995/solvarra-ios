@@ -87,6 +87,7 @@ final class SolvarraCoreTests: XCTestCase {
         XCTAssertFalse(p.shouldShow(nowMs: 240_000, sessionStartMs: 0, bossFight: true))
     }
 
+    @MainActor
     func testOfflineRewardCalculation() {
         let st = GameViewModel.makeScreenshotState()
         let r = Engine.offlineReward(st, seconds: 3600)
