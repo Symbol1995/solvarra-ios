@@ -48,7 +48,23 @@ public enum L10n {
 
     public static func fmt(_ key: String, _ args: CVarArg...) -> String {
         let template = tr(key)
-        return String(format: template, locale: Locale(identifier: "en_US_POSIX"), arguments: args)
+        // Every placeholder in the localized strings is %@ (an object). Passing a raw
+        // Int/Double for %@ makes Foundation dereference it as a pointer and crash
+        // (SIGSEGV), so box numbers as strings before formatting.
+        let boxed: [CVarArg] = args.map { arg in
+            switch arg {
+            case let s as String: return s as NSString
+            case let s as NSString: return s
+            case let i as Int: return String(i) as NSString
+            case let i as Int64: return String(i) as NSString
+            case let i as Int32: return String(i) as NSString
+            case let i as UInt: return String(i) as NSString
+            case let d as Double: return String(d) as NSString
+            case let f as Float: return String(f) as NSString
+            default: return String(describing: arg) as NSString
+            }
+        }
+        return String(format: template, locale: Locale(identifier: "en_US_POSIX"), arguments: boxed)
     }
 
     public static func heroName(_ id: String) -> String { tr("hero_\(id)") }
