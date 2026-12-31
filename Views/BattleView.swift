@@ -11,20 +11,69 @@ public struct BattleView: View {
     }
 
     public var body: some View {
-        ScrollView(.vertical, showsIndicators: false) {
-            VStack(spacing: 12) {
-                arenaCard
-                skillsRow
-                quickActionsRow
-                bestUpgradeCard
+        GeometryReader { geo in
+            let showParty = geo.size.height >= 620
+            let arenaHeight = max(274, min(480, geo.size.height - (showParty ? 370 : 288)))
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(spacing: 12) {
+                    arenaCard(height: arenaHeight)
+                    skillsRow
+                    quickActionsRow
+                    bestUpgradeCard
+                    if showParty {
+                        partyStrip
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.bottom, 12)
             }
-            .padding(.horizontal, 14)
-            .padding(.bottom, 16)
         }
     }
 
+    private var partyStrip: some View {
+        Button {
+            vm.selectedTab = .heroes
+        } label: {
+            FantasyCard(padding: 8) {
+                HStack(spacing: 4) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(L10n.tr("nav_heroes"))
+                            .font(SolFont.heading(11))
+                            .foregroundStyle(SolPalette.goldLight)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                        HStack(spacing: 3) {
+                            let count = Heroes.all.filter { st.heroLevel($0.id) > 0 }.count
+                            Text("\(count)/\(Heroes.all.count)")
+                                .font(SolFont.number(11, weight: .bold))
+                            Image(systemName: L10n.isRTL ? "chevron.left" : "chevron.right")
+                                .font(.system(size: 9, weight: .bold))
+                        }
+                        .foregroundStyle(SolPalette.muted)
+                    }
+                    .frame(width: 52, alignment: .leading)
+
+                    ForEach(activeHeroes) { h in
+                        VStack(spacing: 1) {
+                            HeroSpriteView(look: h.look, size: 36)
+                            Text("Lv \(st.heroLevel(h.id))")
+                                .font(SolFont.number(10, weight: .semibold))
+                                .foregroundStyle(SolPalette.text)
+                                .lineLimit(1)
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L10n.tr("nav_heroes"))
+    }
+
     // MARK: - Battle Arena
-    private var arenaCard: some View {
+    private func arenaCard(height: CGFloat) -> some View {
+        let large = height >= 325
         let hpFrac = st.monsterMaxHp > 0 ? max(0, min(1, st.monsterHp / st.monsterMaxHp)) : 0
         let killsReq = Engine.killsPerStage(st)
 
@@ -149,14 +198,14 @@ public struct BattleView: View {
                         let frontRow = Array(activeHeroes.prefix(3))
                         HStack(spacing: -14) {
                             ForEach(backRow) { h in
-                                HeroSpriteView(look: h.look, size: 50, lunge: vm.monsterHitFlash)
+                                HeroSpriteView(look: h.look, size: large ? 58 : 50, lunge: vm.monsterHitFlash)
                             }
                         }
                         .offset(x: 10, y: -22)
 
                         HStack(spacing: -10) {
                             ForEach(frontRow) { h in
-                                HeroSpriteView(look: h.look, size: 58, lunge: vm.monsterHitFlash)
+                                HeroSpriteView(look: h.look, size: large ? 68 : 58, lunge: vm.monsterHitFlash)
                             }
                         }
                     }
@@ -170,7 +219,7 @@ public struct BattleView: View {
                                 type: monsterType,
                                 isBoss: st.bossActive,
                                 hitFlash: vm.monsterHitFlash,
-                                size: st.bossActive ? 124 : 104
+                                size: large ? (st.bossActive ? 136 : 126) : (st.bossActive ? 124 : 104)
                             )
                         }
 
@@ -197,7 +246,7 @@ public struct BattleView: View {
                                 .transition(.asymmetric(insertion: .scale.combined(with: .opacity), removal: .opacity))
                         }
                     }
-                    .frame(width: 136, height: 128)
+                    .frame(width: large ? 144 : 136, height: large ? 144 : 128)
                     .padding(.trailing, 8)
                 }
                 .padding(.bottom, 8)
@@ -231,7 +280,7 @@ public struct BattleView: View {
                 .padding(.bottom, 10)
             }
         }
-        .frame(height: 274)
+        .frame(height: height)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 22, style: .continuous)

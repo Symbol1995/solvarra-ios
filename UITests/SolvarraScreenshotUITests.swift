@@ -5,17 +5,29 @@ final class SolvarraScreenshotUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    private var suffix = ""
+
     private func snap(_ name: String) {
         let shot = XCUIScreen.main.screenshot()
         let att = XCTAttachment(screenshot: shot)
-        att.name = name
+        att.name = suffix + name
         att.lifetime = .keepAlways
         add(att)
     }
 
     func testCaptureStoreScreenshots() throws {
+        capture(language: nil)
+    }
+
+    func testCaptureGermanStoreScreenshots() throws {
+        suffix = "de_"
+        capture(language: "de")
+    }
+
+    private func capture(language: String?) {
         let app = XCUIApplication()
-        app.launchArguments = ["--screenshot-mode"]
+        let extra = language == "de" ? ["--screenshot-de"] : []
+        app.launchArguments = ["--screenshot-mode"] + extra
         app.launch()
         sleep(2)
 
@@ -50,7 +62,7 @@ final class SolvarraScreenshotUITests: XCTestCase {
 
         // Relaunch with Offline Earnings showcase modal
         app.terminate()
-        app.launchArguments = ["--screenshot-mode", "--show-offline"]
+        app.launchArguments = ["--screenshot-mode", "--show-offline"] + extra
         app.launch()
         sleep(2)
         snap("shot_5_offline")

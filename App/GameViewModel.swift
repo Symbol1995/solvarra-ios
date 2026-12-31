@@ -100,6 +100,9 @@ public final class GameViewModel: ObservableObject {
         if isShot {
             self.ads.forceHidden = true
             self.state = Self.makeScreenshotState()
+            if args.contains("--screenshot-de") {
+                L10n.overrideCode = "de"
+            }
             if args.contains("--show-offline") {
                 self.offlineReward = Engine.offlineReward(self.state, seconds: 4 * 3600 + 22 * 60)
             }
@@ -591,8 +594,8 @@ public final class GameViewModel: ObservableObject {
     public static func makeScreenshotState() -> GameState {
         var st = Engine.newGame(seed: 0x5017A2A)
         st.stage = 57
-        st.maxStage = 92
-        st.maxStageEver = 92
+        st.maxStage = 57
+        st.maxStageEver = 57
         st.kills = 7
         st.gold = 1.18e9
         st.gems = 236
@@ -625,10 +628,12 @@ public final class GameViewModel: ObservableObject {
             GearItem(id: 4, slot: .ring, rarity: .rare, level: 8, variant: 3),
             GearItem(id: 5, slot: .weapon, rarity: .rare, level: 4, variant: 0),
             GearItem(id: 6, slot: .armor, rarity: .uncommon, level: 2, variant: 1),
+            GearItem(id: 7, slot: .amulet, rarity: .rare, level: 3, variant: 1),
+            GearItem(id: 8, slot: .ring, rarity: .uncommon, level: 3, variant: 2),
         ]
         st.items = items
         st.equipped = [.weapon: 1, .armor: 2, .amulet: 3, .ring: 4]
-        st.nextItemId = 7
+        st.nextItemId = 9
         st.quests = [
             QuestState(kind: .kill, target: 200, progress: 200, claimed: false),
             QuestState(kind: .tap, target: 400, progress: 285, claimed: false),

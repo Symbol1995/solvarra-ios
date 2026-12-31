@@ -132,27 +132,34 @@ else:
             entries.append((os.path.join(raw_dir, fn), fn))
 
 saved = 0
+captures = {"en": {}, "de": {}}
 for src, name in entries:
     if not os.path.isfile(src):
         continue
     clean = "".join(c if c.isalnum() or c in "-_" else "_" for c in os.path.splitext(name)[0]).strip("_")
-    # Match shot_1_battle etc. even if xcresult appends UUID suffix
-    matched_key = None
-    for k in CAPTIONS:
-        if clean.startswith(k):
-            matched_key = k
+    lang = "de" if clean.startswith("de_shot_") else "en"
+    if lang == "de":
+        clean = clean[3:]
+    for key in CAPTIONS:
+        if clean.startswith(key):
+            im = Image.open(src).convert("RGB")
+            if im.size != TARGET:
+                im = im.resize(TARGET, Image.Resampling.LANCZOS)
+            captures[lang][key] = im
             break
-    if not matched_key:
-        continue
-    im = Image.open(src).convert("RGB")
-    if im.size != TARGET:
-        im = im.resize(TARGET, Image.Resampling.LANCZOS)
-    raw_dst = os.path.join(raw_out, f"{matched_key}.png")
-    im.save(raw_dst, format="PNG")
-    make_marketing(im, CAPTIONS[matched_key]["en"][0], CAPTIONS[matched_key]["en"][1], os.path.join(mkt_en, f"{matched_key}.png"))
-    make_marketing(im, CAPTIONS[matched_key]["de"][0], CAPTIONS[matched_key]["de"][1], os.path.join(mkt_de, f"{matched_key}.png"))
-    print("Exported raw + EN/DE marketing for", matched_key)
+
+raw_de = os.path.join(raw_out, "de")
+os.makedirs(raw_de, exist_ok=True)
+for lang, shots in captures.items():
+    for key, im in shots.items():
+        im.save(os.path.join(raw_out if lang == "en" else raw_de, f"{key}.png"), format="PNG")
+
+for key, im in captures["en"].items():
+    make_marketing(im, CAPTIONS[key]["en"][0], CAPTIONS[key]["en"][1], os.path.join(mkt_en, f"{key}.png"))
+    de_im = captures["de"].get(key, im)
+    make_marketing(de_im, CAPTIONS[key]["de"][0], CAPTIONS[key]["de"][1], os.path.join(mkt_de, f"{key}.png"))
+    print("Exported raw + EN/DE marketing for", key)
     saved += 1
 
-print(f"Total screenshot sets exported: {saved}")
+print(f"Total screenshot sets exported: {saved}; German captures: {len(captures['de'])}")
 assert saved >= 4, f"Expected at least 4 screenshots, got {saved}"

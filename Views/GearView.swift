@@ -107,6 +107,36 @@ public struct GearView: View {
                         }
                     }
                 }
+
+                FantasyCard(borderColor: SolPalette.essence.opacity(0.5), padding: 12) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack(spacing: 12) {
+                            CurrencyIcon(kind: .essence, size: 32)
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(L10n.tr("ios_armory_title"))
+                                    .font(SolFont.heading(14))
+                                    .foregroundStyle(SolPalette.goldLight)
+                                Text(L10n.tr("ios_armory_hint"))
+                                    .font(SolFont.body(11))
+                                    .foregroundStyle(SolPalette.muted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        HStack(spacing: 4) {
+                            ForEach(Rarity.allCases) { rarity in
+                                Text(L10n.rarityName(rarity))
+                                    .font(SolFont.body(9, weight: .bold))
+                                    .foregroundStyle(SolPalette.rarityColor(rarity))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.65)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 5)
+                                    .background(SolPalette.rarityColor(rarity).opacity(0.10), in: RoundedRectangle(cornerRadius: 7))
+                            }
+                        }
+                    }
+                }
             }
             .padding(.horizontal, 14)
             .padding(.bottom, 16)

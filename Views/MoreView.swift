@@ -111,7 +111,7 @@ public struct MoreView: View {
                         Text(L10n.fmt("quest_bonus", Num.int(Engine.questBonusGems)))
                             .font(SolFont.heading(14))
                             .foregroundStyle(SolPalette.goldLight)
-                        Text("+\(Engine.questBonusGems) Gems + \(L10n.chestName(.wood))")
+                        Text("+\(Engine.questBonusGems) \(L10n.tr("gems")) + \(L10n.chestName(.wood))")
                             .font(SolFont.body(12))
                             .foregroundStyle(SolPalette.muted)
                     }
@@ -123,7 +123,109 @@ public struct MoreView: View {
                     .disabled(!bonusReady)
                 }
             }
+
+            FantasyCard(borderColor: SolPalette.strokeGold) {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack {
+                        Image(systemName: "map.fill")
+                            .foregroundStyle(SolPalette.gold)
+                        Text(L10n.tr("ios_journey_title"))
+                            .font(SolFont.heading(15))
+                            .foregroundStyle(SolPalette.goldLight)
+                        Spacer()
+                        Text(L10n.regionName(Region.of(stage: st.stage)))
+                            .font(SolFont.body(11, weight: .semibold))
+                            .foregroundStyle(SolPalette.muted)
+                            .lineLimit(1)
+                    }
+
+                    HStack(spacing: 8) {
+                        journeyStat(icon: "flag.fill", value: Num.int(st.maxStageEver), label: L10n.tr("ios_journey_stage"), tint: SolPalette.goldLight)
+                        journeyStat(icon: "bolt.fill", value: grouped(st.stats.kills), label: L10n.tr("stat_line_kills"), tint: SolPalette.teal)
+                        journeyStat(icon: "crown.fill", value: grouped(st.stats.bosses), label: L10n.tr("ios_journey_bosses"), tint: SolPalette.ember)
+                    }
+
+                    let completed = Achievements.all.filter { Engine.achievementDone(st, $0) }.count
+                    Button {
+                        subTab = .achievements
+                        Haptics.tap()
+                    } label: {
+                        VStack(spacing: 8) {
+                            HStack {
+                                Image(systemName: "trophy.fill")
+                                    .foregroundStyle(SolPalette.violet)
+                                Text(L10n.tr("tab_achievements"))
+                                    .font(SolFont.body(13, weight: .bold))
+                                    .foregroundStyle(SolPalette.text)
+                                Spacer()
+                                Text("\(completed)/\(Achievements.all.count)")
+                                    .font(SolFont.number(12, weight: .bold))
+                                    .foregroundStyle(SolPalette.violet)
+                                Image(systemName: L10n.isRTL ? "chevron.left" : "chevron.right")
+                                    .font(.system(size: 10, weight: .bold))
+                                    .foregroundStyle(SolPalette.muted)
+                            }
+                            ShimmerProgressBar(progress: Double(completed) / Double(max(1, Achievements.all.count)), tint: SolPalette.violet, height: 6)
+                        }
+                        .padding(10)
+                        .background(SolPalette.bg2.opacity(0.7), in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+
+            Button {
+                vm.showDailyModal = true
+            } label: {
+                FantasyCard(padding: 12) {
+                    HStack(spacing: 12) {
+                        Image(systemName: "calendar")
+                            .font(.system(size: 20, weight: .semibold))
+                            .foregroundStyle(SolPalette.teal)
+                            .frame(width: 36, height: 36)
+                            .background(SolPalette.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(L10n.tr("ios_journey_daily"))
+                                .font(SolFont.body(14, weight: .bold))
+                                .foregroundStyle(.white)
+                            Text(L10n.fmt("ios_journey_login", st.stats.loginDays))
+                                .font(SolFont.body(11))
+                                .foregroundStyle(SolPalette.muted)
+                        }
+                        Spacer()
+                        Image(systemName: L10n.isRTL ? "chevron.left" : "chevron.right")
+                            .foregroundStyle(SolPalette.muted)
+                    }
+                }
+            }
+            .buttonStyle(.plain)
         }
+    }
+
+    private func grouped(_ value: Int64) -> String {
+        value.formatted(.number.locale(Locale(identifier: L10n.activeLanguageCode)))
+    }
+
+    private func journeyStat(icon: String, value: String, label: String, tint: Color) -> some View {
+        VStack(spacing: 4) {
+            Image(systemName: icon)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(tint)
+            Text(value)
+                .font(SolFont.number(17, weight: .heavy))
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Text(label)
+                .font(SolFont.body(10, weight: .medium))
+                .foregroundStyle(SolPalette.muted)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 9)
+        .padding(.horizontal, 3)
+        .background(SolPalette.bg2.opacity(0.7), in: RoundedRectangle(cornerRadius: 12))
     }
 
     // MARK: - Achievements

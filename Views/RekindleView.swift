@@ -157,6 +157,26 @@ public struct RekindleView: View {
         }
     }
 
+    private func talentSymbol(_ t: TalentId) -> String {
+        switch t {
+        case .resolve: return "flame.fill"
+        case .ironFist: return "hand.raised.fill"
+        case .keenEye: return "eye.fill"
+        case .giantsbane: return "shield.lefthalf.filled"
+        case .dawnbreaker: return "sun.max.fill"
+        case .gilded: return "dollarsign.circle.fill"
+        case .lucky: return "sparkles"
+        case .chestKeeper: return "shippingbox.fill"
+        case .harvest: return "leaf.fill"
+        case .midasTouch: return "wand.and.stars"
+        case .longRest: return "moon.zzz.fill"
+        case .dreamwork: return "moon.stars.fill"
+        case .quicken: return "hare.fill"
+        case .headStart: return "flag.fill"
+        case .patience: return "hourglass"
+        }
+    }
+
     private func talentNode(_ t: TalentId, accent: Color) -> some View {
         let lvl = st.talent(t)
         let avail = Engine.talentAvailable(st, t)
@@ -174,7 +194,7 @@ public struct RekindleView: View {
                     Circle()
                         .strokeBorder(isSel ? SolPalette.goldLight : (lvl > 0 ? accent : SolPalette.stroke), lineWidth: isSel ? 2.4 : 1.4)
                         .frame(width: 48, height: 48)
-                    Image(systemName: avail ? "sparkle" : "lock.fill")
+                    Image(systemName: avail ? talentSymbol(t) : "lock.fill")
                         .font(.system(size: 18, weight: .bold))
                         .foregroundStyle(lvl > 0 ? accent : (avail ? .white : SolPalette.muted))
                 }

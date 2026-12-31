@@ -356,3 +356,10 @@
 "ios_salvage_uncommon" = "تفكيك العادي وغير الشائع";
 "ios_no_items" = "اهزم الزعماء أو افتح الصناديق للحصول على العتاد.";
 "ios_claim_all_ready" = "جاهز للاستلام";
+"ios_journey_title" = "رحلتك";
+"ios_journey_stage" = "أفضل مرحلة";
+"ios_journey_bosses" = "الزعماء المهزومون";
+"ios_journey_daily" = "المكافآت اليومية";
+"ios_journey_login" = "أيام تسجيل الدخول: %1$@";
+"ios_armory_title" = "ترسانتك";
+"ios_armory_hint" = "اضغط على عنصر لتجهيزه أو ترقيته. فكّك العتاد الزائد للحصول على الجوهر.";

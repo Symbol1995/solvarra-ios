@@ -21,7 +21,7 @@ public struct RegionBackdropView: View {
                 ))
 
                 // Celestial body (Sun / Moon / Rift)
-                let sunCenter = CGPoint(x: w * 0.72, y: h * 0.24)
+                let sunCenter = CGPoint(x: w * 0.72, y: max(h * 0.24, min(h * 0.32, 158)))
                 let haloR = min(w, h) * 0.34
                 ctx.fill(
                     Path(ellipseIn: CGRect(x: sunCenter.x - haloR, y: sunCenter.y - haloR, width: haloR * 2, height: haloR * 2)),

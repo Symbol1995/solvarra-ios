@@ -356,3 +356,10 @@
 "ios_salvage_uncommon" = "Salvage Common & Uncommon";
 "ios_no_items" = "Defeat bosses or open chests to collect gear.";
 "ios_claim_all_ready" = "Ready to Claim";
+"ios_journey_title" = "Your Journey";
+"ios_journey_stage" = "Best stage";
+"ios_journey_bosses" = "Bosses defeated";
+"ios_journey_daily" = "Daily Rewards";
+"ios_journey_login" = "%1$@ login days";
+"ios_armory_title" = "Your Armory";
+"ios_armory_hint" = "Tap an item to equip or upgrade it. Salvage spare gear to gain essence.";

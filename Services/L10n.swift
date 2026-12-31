@@ -33,6 +33,11 @@ public enum L10n {
         return .main
     }
 
+    public static var activeLanguageCode: String {
+        let code = overrideCode.isEmpty ? (Locale.preferredLanguages.first?.prefix(2).lowercased() ?? "en") : overrideCode
+        return code == "de" ? "de_DE" : (code == "ar" ? "ar" : "en_US")
+    }
+
     public static var isRTL: Bool {
         let code = overrideCode.isEmpty ? (Locale.preferredLanguages.first?.prefix(2).lowercased() ?? "en") : overrideCode
         return code == "ar"

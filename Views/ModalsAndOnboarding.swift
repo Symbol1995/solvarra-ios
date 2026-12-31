@@ -152,7 +152,7 @@ public struct OfflineEarningsModal: View {
                                 .font(.system(size: 24))
                                 .foregroundStyle(SolPalette.ember)
                                 .frame(height: 28)
-                            Text(Num.int(reward.kills))
+                            Text(reward.kills.formatted(.number.locale(Locale(identifier: L10n.activeLanguageCode))))
                                 .font(SolFont.number(18, weight: .heavy))
                                 .foregroundStyle(.white)
                             Text(L10n.tr("stat_line_kills"))

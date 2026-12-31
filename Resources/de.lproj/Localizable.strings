@@ -356,3 +356,10 @@
 "ios_salvage_uncommon" = "Gewöhnlich & Ungewöhnlich zerlegen";
 "ios_no_items" = "Besiege Bosse oder öffne Truhen für Ausrüstung.";
 "ios_claim_all_ready" = "Abholbereit";
+"ios_journey_title" = "Deine Reise";
+"ios_journey_stage" = "Beste Stufe";
+"ios_journey_bosses" = "Besiegte Bosse";
+"ios_journey_daily" = "Tägliche Belohnungen";
+"ios_journey_login" = "%1$@ Tage eingeloggt";
+"ios_armory_title" = "Deine Waffenkammer";
+"ios_armory_hint" = "Tippe auf einen Gegenstand, um ihn auszurüsten oder zu verbessern. Zerlege überflüssige Ausrüstung für Essenz.";
